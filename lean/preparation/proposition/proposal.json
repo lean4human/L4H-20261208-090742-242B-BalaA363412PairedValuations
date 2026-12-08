@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}",
+      "id": "product",
+      "lean_fragment": "∏ k ∈ Finset.range (n + 1), (⟨1, k⟩ : ℤ√(-3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the coordinate $b(m)$ is the imaginary part divided by $\\sqrt{3}$",
+      "id": "imaginary-coordinate",
+      "lean_fragment": "def balaA363412Term (n : ℕ) : ℤ := (balaA363412Product n).im",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $n\\ge 1$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "v_3(b(3n))=v_3(b(3n-1))",
+      "id": "paired-valuations",
+      "lean_fragment": "padicValInt 3 (balaA363412Term (3 * n)) = padicValInt 3 (balaA363412Term (3 * n - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b5a5bebb526a1a6d3d242b5d71eedaf0ed24f7d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target uses the integer coefficient of √(−3) in the specified quadratic product and equates the two valuations for every positive integer n.",
+      "credit": "Peter Bala added the conjecture in OEIS A363412 revision 2 on June 1, 2023. Revision 19 preserves it. TrureTuring issue #18636 credits the written proof to its Claude Code orchestrator (Opus 5.5). The fixed declaration BalaA363412Valuation.result supplies the Lean proof.",
+      "motivation": "Peter Bala’s second conjecture in the OEIS A363412 FORMULA field compares the powers of three dividing two adjacent imaginary coordinates at each positive multiple of three.",
+      "statement": "For each integer $m\\ge 0$, define the integers $a(m)$ and $b(m)$ by the product in $\\mathbb{Z}[\\sqrt{-3}]$.\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}\n$$\n\nThe real coordinate $a(m)$ is OEIS A363411. With $\\sqrt{-3}=i\\sqrt{3}$, the coordinate $b(m)$ is the imaginary part divided by $\\sqrt{3}$. The entry OEIS A363412 denotes this coordinate by $a(m)$.\n\nIs the following equality true for every integer $n\\ge 1$?\n\n$$\nv_3(b(3n))=v_3(b(3n-1))\n$$",
+      "title": "Bala’s paired 3-adic valuation conjecture for OEIS A363412"
+    },
+    "zh": {
+      "contribution": "Lean 在给定的整数二次环乘积中取根号负三的整数系数，对每个正整数 n 表达两项的 3 进赋值相等。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日在 OEIS A363412 第 2 版加入这条猜想，第 19 版保留该猜想。TrureTuring 第 18636 号议题将书面证明归功于该项目的 Claude Code 编排器（Opus 5.5）。固定提交中的 BalaA363412Valuation.result 给出完整 Lean 证明。",
+      "motivation": "Peter Bala 在 OEIS A363412 公式栏的第二条猜想询问，每个正的 3 的倍数及其前一位对应的虚部坐标是否具有相同的 3 进赋值。",
+      "statement": "对每个整数 $m\\ge 0$，在 $\\mathbb{Z}[\\sqrt{-3}]$ 中作下列乘积，并用其整数坐标定义 $a(m)$ 和 $b(m)$。\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}\n$$\n\n实部坐标 $a(m)$ 是 OEIS A363411。取 $\\sqrt{-3}=i\\sqrt{3}$ 时，$b(m)$ 是虚部除以 $\\sqrt{3}$。OEIS A363412 将这个坐标记为 $a(m)$。\n\n对每个整数 $n\\ge 1$，下列等式是否成立？\n\n$$\nv_3(b(3n))=v_3(b(3n-1))\n$$",
+      "title": "Bala 关于 OEIS A363412 配对下标的 3 进赋值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090742-242B-BalaA363412PairedValuations",
+  "review_scope": {
+    "boundary_cases": "The offset is zero and n=0 requires b(−1). At n=1 the terms are b(3)=−12 and b(2)=3.",
+    "correspondence": {
+      "conclusion": "The proposition equates the 3-adic valuations of b(3n) and b(3n−1) over the full positive-integer range.",
+      "correspondence": "The factor ⟨1,k⟩, Finset.range (m + 1), projection .im, guard 1 ≤ n and padicValInt with prime 3 preserve the source definitions, domain and equality.",
+      "definitions": "The coefficient of √(−3) in the product from k=0 to m equals the imaginary part divided by √3. Lean uses the .im projection of Zsqrtd (−3).",
+      "hypotheses": "Both indices are in the source sequence precisely when n≥1. The sequence terms at both indices are nonzero by the reflection congruences.",
+      "reviewer": "site-review-uOyvvZRjC70Ih0UweTKvJt4rK_7gO1dYJub0izvUgXQ",
+      "scope": "The registration covers the second FORMULA clause. The first clause concerns divisibility at 3n+1. A363411 concerns the real coordinate, and the prime-type and asymptotic questions are separate.",
+      "source_statement": "OEIS A363412 revision 19, second FORMULA conjecture, asks whether the 3-adic valuations of the normalized imaginary coordinate at 3n and 3n−1 agree for all n for which both terms are defined."
+    },
+    "dependencies": "Lean 4.35.0 compiled the frozen Target.lean and adapter using Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and freshly compiled modules from TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1. The solution and upstream declaration depend on propext, Classical.choice and Quot.sound.",
+    "domains": "The ring is ℤ[√(−3)], the output coordinate is integral and the equality quantifies over positive integers.",
+    "nonvacuity": "For n≥1 each doubled coordinate is 3n times an integer prime to 3. Independent Lean checks prove both coordinates are nonzero throughout this range.",
+    "preparer": "site-publication-8b5a5bebb526a1a6d3d242b5d71eedaf0ed24f7d",
+    "reviewer": "site-review-uOyvvZRjC70Ih0UweTKvJt4rK_7gO1dYJub0izvUgXQ",
+    "source_sha256": "67b3e3aa376eac3e31d05be8af9599a4c8b352d0352779f49885808947c7242e",
+    "target_digest": "9ad3ca5fb1e4f8ef439b2edda4313114b97c30445df2b97186b66725f64177bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363412 revision 19, NAME (%N), the second conjecture in FORMULA (%F), OFFSET (%O 0,3), and AUTHOR (%A).",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the equality. TrureTuring issue #18636 records a written proof credited to the project’s Claude Code orchestrator (Opus 5.5). TrureTuring subsequently formalized the full statement as D5.S3.Arith.Congruence.BalaA363412Valuation.result.",
+    "revision": "8b5a5bebb526a1a6d3d242b5d71eedaf0ed24f7d",
+    "sha256": "67b3e3aa376eac3e31d05be8af9599a4c8b352d0352779f49885808947c7242e"
+  },
+  "source_digest": "67b3e3aa376eac3e31d05be8af9599a4c8b352d0352779f49885808947c7242e",
+  "sources": {
+    "README.md": {
+      "sha256": "67b3e3aa376eac3e31d05be8af9599a4c8b352d0352779f49885808947c7242e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\n\n/-- The product of `1 + k√(-3)` for `0 ≤ k ≤ n`. -/\ndef balaA363412Product (n : ℕ) : ℤ√(-3) :=\n  ∏ k ∈ Finset.range (n + 1), (⟨1, k⟩ : ℤ√(-3))\n\n/-- The coefficient of `√(-3)`, which is the term of OEIS A363412. -/\ndef balaA363412Term (n : ℕ) : ℤ := (balaA363412Product n).im\n\n/-- OEIS A363412, second conjecture in the FORMULA field. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    padicValInt 3 (balaA363412Term (3 * n)) = padicValInt 3 (balaA363412Term (3 * n - 1))\n",
+    "state": "preparing",
+    "target_digest": "9ad3ca5fb1e4f8ef439b2edda4313114b97c30445df2b97186b66725f64177bb"
+  },
+  "target_id": "proposition"
+}
