@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090742-242B-BalaA363412PairedValuations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge 0$, define the integers $a(m)$ and $b(m)$ by the product in $\\mathbb{Z}[\\sqrt{-3}]$.\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}\n$$\n\nThe real coordinate $a(m)$ is OEIS A363411. With $\\sqrt{-3}=i\\sqrt{3}$, the coordinate $b(m)$ is the imaginary part divided by $\\sqrt{3}$. The entry OEIS A363412 denotes this coordinate by $a(m)$.\n\nIs the following equality true for every integer $n\\ge 1$?\n\n$$\nv_3(b(3n))=v_3(b(3n-1))\n$$",
+          "title": "Bala’s paired 3-adic valuation conjecture for OEIS A363412",
+          "value": "The conjecture relates the multiplicities of three in the imaginary coordinates at the adjacent indices immediately before and at every positive multiple of three."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 0$，在 $\\mathbb{Z}[\\sqrt{-3}]$ 中作下列乘积，并用其整数坐标定义 $a(m)$ 和 $b(m)$。\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}\n$$\n\n实部坐标 $a(m)$ 是 OEIS A363411。取 $\\sqrt{-3}=i\\sqrt{3}$ 时，$b(m)$ 是虚部除以 $\\sqrt{3}$。OEIS A363412 将这个坐标记为 $a(m)$。\n\n对每个整数 $n\\ge 1$，下列等式是否成立？\n\n$$\nv_3(b(3n))=v_3(b(3n-1))\n$$",
+          "title": "Bala 关于 OEIS A363412 配对下标的 3 进赋值猜想",
+          "value": "这条猜想把每个正的 3 的倍数及其前一位下标对应起来，断言乘积虚部坐标中的因子 3 在这两个位置有相同的重数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A363412 revision 19, NAME (%N), the second conjecture in FORMULA (%F), OFFSET (%O 0,3), and AUTHOR (%A).",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the equality. TrureTuring issue #18636 records a written proof credited to the project’s Claude Code orchestrator (Opus 5.5). TrureTuring subsequently formalized the full statement as D5.S3.Arith.Congruence.BalaA363412Valuation.result.",
+        "revision": "8b5a5bebb526a1a6d3d242b5d71eedaf0ed24f7d",
+        "sha256": "67b3e3aa376eac3e31d05be8af9599a4c8b352d0352779f49885808947c7242e"
+      },
+      "state": "preparing",
+      "target_digest": "9ad3ca5fb1e4f8ef439b2edda4313114b97c30445df2b97186b66725f64177bb"
+    }
+  }
 }
