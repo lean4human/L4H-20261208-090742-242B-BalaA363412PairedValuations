@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factor at k=0 is 1, so the product at m=0 is 1.",
+      "clause": "product",
+      "conclusion": "The Lean product contains precisely the factors in the OEIS NAME field.",
+      "definitions": "In ℤ[√(−3)], the pair ⟨1,k⟩ represents 1 + k√(−3).",
+      "dependencies": "Mathlib Zsqrtd and Finset, with definitional equality to the pinned BalaA363411.P.",
+      "hypotheses": "Finset.range (m + 1) contains indices 0 through m.",
+      "nonvacuity": "The finite product is defined for every m in the source domain.",
+      "quantifiers": "Every product index m is a nonnegative integer.",
+      "scope_and_credit": "Peter Bala’s OEIS A363412 revision 19 NAME field defines the product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The terms at indices 0, 2 and 3 are 0, 3 and −12.",
+      "clause": "imaginary-coordinate",
+      "conclusion": "The projection agrees with the A363412 coordinate denoted a(m) in the source.",
+      "definitions": "With √(−3)=i√3, its integer coefficient is Im(Pₘ)/√3.",
+      "dependencies": "Mathlib Zsqrtd.im and definitional equality to the pinned BalaA363411.b.",
+      "hypotheses": "The coordinate uses the frozen quadratic integer product.",
+      "nonvacuity": "The projection has type ℤ and the checked examples agree with the source data.",
+      "quantifiers": "The coordinate is defined at every natural index.",
+      "scope_and_credit": "A363412 supplies the imaginary coordinate. A363411 supplies the real coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 gives index −1 outside the source domain. n=1 gives the pair 3 and 2.",
+      "clause": "positive-index",
+      "conclusion": "The guarded natural subtraction agrees with integer subtraction.",
+      "definitions": "The source OFFSET 0,3 specifies initial index 0.",
+      "dependencies": "A separate Lean check verifies the cast of 3*n−1 under the guard.",
+      "hypotheses": "The two source indices 3n and 3n−1 exist exactly for integer n≥1.",
+      "nonvacuity": "n=1 satisfies the guard, and the target has no upper bound.",
+      "quantifiers": "The equality quantifies over every positive integer n.",
+      "scope_and_credit": "The second FORMULA clause and the OFFSET determine the range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the terms are −12 and 3, each with valuation one.",
+      "clause": "paired-valuations",
+      "conclusion": "The equality is exactly the second FORMULA conjecture at the two specified indices.",
+      "definitions": "For a nonzero integer z, padicValInt 3 z is the exponent of 3 dividing z.",
+      "dependencies": "Mathlib padicValInt and the independently checked TrureTuring BalaA363412Valuation.result.",
+      "hypotheses": "The reflection congruences imply both terms are nonzero for all n≥1.",
+      "nonvacuity": "Twice each term is 3n times an integer congruent to +1 or −1 modulo 3, so both coordinates are nonzero.",
+      "quantifiers": "The equality applies at every n in the positive-index domain.",
+      "scope_and_credit": "Peter Bala posed the equality in 2023. TrureTuring issue #18636 records the written proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e83b5cb0d12d0be12d2f2dc833d2c82c2062d21310b0bdfd22fdb75f83a89654",
+  "repository": "lean4human/L4H-20261208-090742-242B-BalaA363412PairedValuations",
+  "reviewer_operation": "site-review-uOyvvZRjC70Ih0UweTKvJt4rK_7gO1dYJub0izvUgXQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A363412 revision 19 gives the normalized imaginary coordinate in NAME, initial index zero in OFFSET, and exactly this equality in its second FORMULA conjecture. Peter Bala’s June 1, 2023 revision 2 diff adds the equality, also preserved in the pinned 2023 data mirror. The positive-index guard preserves the source domain. The fixed reflection congruences imply both arguments are nonzero. The bilingual publication, frozen manuscript and preparation copy, and exact formal target preserve the source clauses. The first FORMULA clause, the A363411 conjectures, and Moll’s 2012 work on the real coordinate of a Gaussian integer product concern distinct statements. TrureTuring issue #18636 and the fixed Lean declaration credit the two forms of the later proof.",
+  "source_digest": "67b3e3aa376eac3e31d05be8af9599a4c8b352d0352779f49885808947c7242e",
+  "target_id": "proposition"
+}
